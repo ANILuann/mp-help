@@ -4,87 +4,101 @@
 <meta charset="utf-8">
 <title>Справка — Media Player</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#16181d;color:#d7dae0;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:16px 20px}
-  .pointer{background:#1d2536;border:2px dashed #4c8dff;border-radius:6px;padding:10px 14px;margin-bottom:18px;text-align:center}
-  .arrow{font-size:28px;line-height:1;color:#4c8dff;font-weight:bold;letter-spacing:12px}
-  .hint-text{color:#fff;font-size:15px;font-weight:bold;margin-top:4px}
-  h1{font-size:22px;color:#fff;margin-bottom:4px}
-  .sub{color:#8a90a0;margin-bottom:18px}
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+  body{background:#0e0e0e;color:#e5e5e5;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:16px 20px}
+  .pointer{background:#181818;border:2px dashed #ffffff;padding:10px 14px;margin-bottom:18px;text-align:center}
+  .arrow{font-size:28px;line-height:1;color:#ffffff;font-weight:bold;letter-spacing:14px}
+  .hint-text{color:#ffffff;font-size:15px;font-weight:bold;margin-top:4px;text-transform:uppercase}
+  h1{font-size:22px;color:#ffffff;margin-bottom:4px}
+  .sub{color:#9a9a9a;margin-bottom:18px}
   section{margin-bottom:18px}
-  h2{font-size:16px;color:#4c8dff;margin-bottom:2px}
-  .note{color:#8a90a0;font-size:12px;margin-bottom:8px}
+  h2{font-size:16px;color:#ffffff;border-bottom:1px solid #333333;padding-bottom:3px;margin-bottom:4px}
+  .note{color:#9a9a9a;font-size:12px;margin-bottom:8px}
   .grid{display:flex;flex-wrap:wrap;margin:-4px}
-  .item{position:relative;width:300px;margin:4px;padding:8px 10px;background:#22252c;border-left:3px solid #4c8dff;border-radius:3px}
-  .item.link{padding-right:26px;cursor:pointer}
-  .item.link:hover{background:#2a2e37}
-  .item.link:hover .go{color:#4c8dff}
-  .go{position:absolute;right:9px;top:8px;font-size:13px;color:#6e7687}
-  .name{font-weight:bold;color:#fff}
-  .url{font-family:Consolas,monospace;font-size:12px;color:#9fb4d8;word-break:break-all}
+  .item{position:relative;width:300px;margin:4px;padding:8px 10px;background:#1a1a1a;border:1px solid #333333;border-left:4px solid #777777}
+  .item.link{padding-right:26px;border-left-color:#ffffff;cursor:pointer}
+  .item.link:hover{background:#ffffff;color:#0e0e0e}
+  .item.link:hover .name,.item.link:hover .url,.item.link:hover .go{color:#0e0e0e}
+  .go{position:absolute;right:9px;top:8px;font-size:13px;color:#ffffff}
+  .name{font-weight:bold;color:#ffffff}
+  .url{font-family:Consolas,monospace;font-size:12px;color:#b8b8b8;word-break:break-all}
 </style>
 </head>
 <body>
 
 <div class="pointer">
   <div class="arrow">&#9650; &#9650; &#9650;</div>
-  <div class="hint-text">ВСТАВЛЯЙТЕ ССЫЛКУ В ПОЛЕ ВЫШЕ</div>
+  <div class="hint-text">Вставляйте ссылку в поле выше</div>
 </div>
 
 <h1>СПРАВКА</h1>
-<div class="sub">Поддерживаемые форматы и сайты. Нажмите на нужный сайт ниже, чтобы открыть его.</div>
+<div class="sub">Поддерживаемые форматы и сайты. Нажмите на нужный сайт, чтобы открыть его.</div>
 <div id="root"></div>
 
 <script>
 var E = "https://example.com/";
 var data = [
-  ["Изображения", "Поддерживаются прямые ссылки на картинки.", [
-    [".jpg / .jpeg", E+"poster.jpg", false], [".png", E+"image.png", false],
-    [".gif", E+"animation.gif", false], [".bmp", E+"image.bmp", false]]],
+  ["Изображения", "Прямые ссылки на картинки.", [
+    [".jpg / .jpeg", E+"poster.jpg", null],
+    [".png", E+"image.png", null],
+    [".gif", E+"animation.gif", null],
+    [".bmp", E+"image.bmp", null]
+  ]],
   ["Видео", "WebM работает сразу. Для MP4, MOV и MKV нужен кодек.", [
-    [".webm", E+"video.webm", false], [".mp4", E+"video.mp4", false],
-    [".mov", E+"video.mov", false], [".mkv", E+"video.mkv", false]]],
-  ["Аудио", "Поддерживаются прямые ссылки на аудиофайлы.", [
-    [".mp3", E+"audio.mp3", false], [".wav", E+"audio.wav", false], [".ogg", E+"audio.ogg", false],
-    [".m4a", E+"audio.m4a", false], [".aac", E+"audio.aac", false], [".flac", E+"audio.flac", false]]],
+    [".webm", E+"video.webm", null],
+    [".mp4", E+"video.mp4", null],
+    [".mov", E+"video.mov", null],
+    [".mkv", E+"video.mkv", null]
+  ]],
+  ["Аудио", "Прямые ссылки на аудиофайлы.", [
+    [".mp3", E+"audio.mp3", null],
+    [".wav", E+"audio.wav", null],
+    [".ogg", E+"audio.ogg", null],
+    [".m4a", E+"audio.m4a", null],
+    [".aac", E+"audio.aac", null],
+    [".flac", E+"audio.flac", null]
+  ]],
   ["Потоковое вещание", "Прямые ссылки на потоки HLS и DASH.", [
-    [".m3u8", E+"stream.m3u8", false], [".mpd", E+"manifest.mpd", false]]],
-  ["Поддерживаемые сайты (нажмите для перехода)", "Кликните по карточке, чтобы перейти на сайт и скопировать ссылку на видео.", [
-    ["YouTube", "https://www.youtube.com/watch?v=VIDEO_ID", true],
-    ["Twitch", "https://www.twitch.tv/CHANNEL", true],
-    ["SoundCloud", "https://soundcloud.com/artist/track", true],
-    ["Dailymotion", "https://www.dailymotion.com/video/VIDEO_ID", true],
-    ["Rumble", "https://rumble.com/VIDEO_PATH.html", true],
-    ["Kick", "https://kick.com/CHANNEL", true],
-    ["Kick VOD", "https://kick.com/CHANNEL/videos/UUID", true],
-    ["Bilibili", "https://www.bilibili.com/video/VIDEO_ID", true],
-    ["Odysee", "https://odysee.com/@channel:1/video:1", true],
-    ["Archive.org", "https://archive.org/details/ITEM_ID", true],
-    ["VK Video", "https://vkvideo.ru/video-VIDEO_ID", true],
-    ["VK Live", "https://vkvideo.ru/live-OWNER_ID", true],
-    ["Одноклассники", "https://ok.ru/video/VIDEO_ID", true],
-    ["Bitchute", "https://bitchute.com/video/VIDEO_ID", true],
-    ["Google Drive", "https://drive.google.com/file/d/FILE_ID/view", true],
-    ["MEGA", "https://mega.nz/file/FILE_ID#KEY", true],
-    ["XVIDEOS", "https://www.xvideos.com/videoVIDEO_ID/TITLE", true]]]
+    [".m3u8", E+"stream.m3u8", null],
+    [".mpd", E+"manifest.mpd", null]
+  ]],
+  ["Поддерживаемые сайты", "Нажмите на сайт, чтобы перейти на него.", [
+    ["YouTube", "https://www.youtube.com/watch?v=VIDEO_ID", "https://www.youtube.com/"],
+    ["Twitch", "https://www.twitch.tv/CHANNEL", "https://www.twitch.tv/"],
+    ["SoundCloud", "https://soundcloud.com/artist/track", "https://soundcloud.com/"],
+    ["Dailymotion", "https://www.dailymotion.com/video/VIDEO_ID", "https://www.dailymotion.com/"],
+    ["Rumble", "https://rumble.com/VIDEO_PATH.html", "https://rumble.com/"],
+    ["Kick", "https://kick.com/CHANNEL", "https://kick.com/"],
+    ["Kick VOD", "https://kick.com/CHANNEL/videos/UUID", "https://kick.com/"],
+    ["Bilibili", "https://www.bilibili.com/video/VIDEO_ID", "https://www.bilibili.com/"],
+    ["Odysee", "https://odysee.com/@channel:1/video:1", "https://odysee.com/"],
+    ["Archive.org", "https://archive.org/details/ITEM_ID", "https://archive.org/"],
+    ["VK Video", "https://vkvideo.ru/video-VIDEO_ID", "https://vkvideo.ru/"],
+    ["VK Live", "https://vkvideo.ru/live-OWNER_ID", "https://vkvideo.ru/"],
+    ["Одноклассники", "https://ok.ru/video/VIDEO_ID", "https://ok.ru/video"],
+    ["Bitchute", "https://bitchute.com/video/VIDEO_ID", "https://www.bitchute.com/"],
+    ["Google Drive", "https://drive.google.com/file/d/FILE_ID/view", "https://drive.google.com/"],
+    ["MEGA", "https://mega.nz/file/FILE_ID#KEY", "https://mega.nz/"],
+    ["XVIDEOS", "https://www.xvideos.com/videoVIDEO_ID/TITLE", "https://www.xvideos.com/"]
+  ]]
 ];
 
 var root = document.getElementById("root"), html = "";
 for (var i = 0; i < data.length; i++) {
   var s = data[i];
-  html += '<section><h2>'+s[0]+'</h2><div class="note">'+s[1]+'</div><div class="grid">';
+  html += "<section><h2>"+s[0]+"</h2><div class=\"note\">"+s[1]+"</div><div class=\"grid\">";
   for (var j = 0; j < s[2].length; j++) {
-    var isLink = s[2][j][2];
-    if (isLink) {
-      html += '<div class="item link" data-url="'+s[2][j][1]+'"><span class="go">&#8599;</span><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+    var row = s[2][j];
+    var targetUrl = row[2];
+    if (targetUrl) {
+      html += "<div class=\"item link\" data-url=\""+targetUrl+"\"><span class=\"go\">&#8599;</span><div class=\"name\">"+row[0]+"</div><div class=\"url\">"+row[1]+"</div></div>";
     } else {
-      html += '<div class="item"><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+      html += "<div class=\"item\"><div class=\"name\">"+row[0]+"</div><div class=\"url\">"+row[1]+"</div></div>";
     }
   }
-  html += '</div></section>';
+  html += "</div></section>";
 }
 root.innerHTML = html;
-
 
 root.onclick = function (e) {
   var el = e.target || e.srcElement;
