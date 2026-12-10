@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Справка — Media Player</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#16181d;color:#d7dae0;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:20px}
+  h1{font-size:22px;color:#fff;margin-bottom:4px}
+  .sub{color:#8a90a0;margin-bottom:16px}
+  input{width:100%;padding:8px 10px;margin-bottom:16px;background:#22252c;border:1px solid #333844;color:#fff;border-radius:4px;outline:none}
+  input:focus{border-color:#4c8dff}
+  section{margin-bottom:18px}
+  h2{font-size:16px;color:#4c8dff;margin-bottom:2px}
+  .note{color:#8a90a0;font-size:12px;margin-bottom:8px}
+  .grid{display:flex;flex-wrap:wrap;margin:-4px}
+  .item{width:300px;margin:4px;padding:8px 10px;background:#22252c;border-left:3px solid #4c8dff;border-radius:3px;cursor:pointer}
+  .item:hover{background:#2a2e37}
+  .name{font-weight:bold;color:#fff}
+  .url{font-family:Consolas,monospace;font-size:12px;color:#9fb4d8;word-break:break-all;user-select:all}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<h1>СПРАВКА</h1>
+<div class="sub">Поддерживаемые форматы и URL. Эти примеры соответствуют сервисам URL, реализованным в Media Player.</div>
+<input id="q" placeholder="Поиск...">
+<div id="root"></div>
+
+<script>
+var E = "https://example.com/";
+var data = [
+  ["Изображения", "Поддерживаются прямые URL изображений.", [
+    [".jpg / .jpeg", E+"poster.jpg"], [".png", E+"image.png"],
+    [".gif", E+"animation.gif"], [".bmp", E+"image.bmp"]]],
+  ["Видео", "WebM обрабатывается обычным медиапутём. MP4, MOV и MKV требуют кодек.", [
+    [".webm", E+"video.webm"], [".mp4", E+"video.mp4"],
+    [".mov", E+"video.mov"], [".mkv", E+"video.mkv"]]],
+  ["Аудио", "Поддерживаются прямые аудиофайлы.", [
+    [".mp3", E+"audio.mp3"], [".wav", E+"audio.wav"], [".ogg", E+"audio.ogg"],
+    [".m4a", E+"audio.m4a"], [".aac", E+"audio.aac"], [".flac", E+"audio.flac"]]],
+  ["Потоковое вещание", "URL манифестов HLS и DASH можно запрашивать напрямую.", [
+    [".m3u8", E+"stream.m3u8"], [".mpd", E+"manifest.mpd"]]],
+  ["URL поддерживаемых сервисов", "Эти URL соответствуют сервисам, доступным в Media Player.", [
+    ["YouTube", "https://www.youtube.com/watch?v=VIDEO_ID"],
+    ["Twitch", "https://www.twitch.tv/CHANNEL"],
+    ["SoundCloud", "https://soundcloud.com/artist/track"],
+    ["Dailymotion", "https://www.dailymotion.com/video/VIDEO_ID"],
+    ["Rumble", "https://rumble.com/VIDEO_PATH.html"],
+    ["Kick", "https://kick.com/CHANNEL"],
+    ["Kick VOD", "https://kick.com/CHANNEL/videos/UUID"],
+    ["Bilibili", "https://www.bilibili.com/video/VIDEO_ID"],
+    ["Odysee", "https://odysee.com/@channel:1/video:1"],
+    ["Archive.org", "https://archive.org/details/ITEM_ID"],
+    ["VK Video", "https://vkvideo.ru/video-VIDEO_ID"],
+    ["VK Live", "https://vkvideo.ru/live-OWNER_ID"],
+    ["Одноклассники", "https://ok.ru/video/VIDEO_ID"],
+    ["Bitchute", "https://bitchute.com/video/VIDEO_ID"],
+    ["Google Drive", "https://drive.google.com/file/d/FILE_ID/view"],
+    ["MEGA", "https://mega.nz/file/FILE_ID#KEY"],
+    ["XVIDEOS", "https://www.xvideos.com/videoVIDEO_ID/TITLE"]]]
+];
+
+var root = document.getElementById("root"), html = "";
+for (var i = 0; i < data.length; i++) {
+  var s = data[i];
+  html += '<section><h2>'+s[0]+'</h2><div class="note">'+s[1]+'</div><div class="grid">';
+  for (var j = 0; j < s[2].length; j++)
+    html += '<div class="item"><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+  html += '</div></section>';
+}
+root.innerHTML = html;
+
+// Клик по карточке — выделить URL (Ctrl+C для копирования)
+root.onclick = function (e) {
+  var it = e.target.closest ? e.target.closest(".item") : null;
+  if (!it) return;
+  var r = document.createRange(); r.selectNodeContents(it.querySelector(".url"));
+  var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+};
+
+// Поиск
+document.getElementById("q").oninput = function () {
+  var q = this.value.toLowerCase(), secs = root.getElementsByTagName("section");
+  for (var i = 0; i < secs.length; i++) {
+    var items = secs[i].getElementsByClassName("item"), any = false;
+    for (var j = 0; j < items.length; j++) {
+      var ok = items[j].textContent.toLowerCase().indexOf(q) > -1;
+      items[j].className = "item" + (ok ? "" : " hidden"); if (ok) any = true;
+    }
+    secs[i].className = any ? "" : "hidden";
+  }
+};
+</script>
+</body>
+</html>
