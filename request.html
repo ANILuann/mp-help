@@ -6,9 +6,22 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
   body{background:#0e0e0e;color:#e5e5e5;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:16px 20px}
-  .pointer{background:#181818;border:2px dashed #ffffff;padding:10px 14px;margin-bottom:18px;text-align:center}
-  .arrow{font-size:28px;line-height:1;color:#ffffff;font-weight:bold;letter-spacing:14px}
-  .hint-text{color:#ffffff;font-size:15px;font-weight:bold;margin-top:4px;text-transform:uppercase}
+
+  .top-bar{background:#151515;border:2px solid #ffffff;margin-bottom:20px;overflow:hidden}
+  .marquee-wrap{background:#ffffff;color:#0e0e0e;font-weight:bold;font-size:12px;padding:4px 0;overflow:hidden;white-space:nowrap;border-bottom:2px solid #ffffff}
+  .marquee-inner{display:inline-block;padding-left:100%;animation:ticker 12s linear infinite}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+  .top-body{display:flex;align-items:center;gap:16px;padding:12px 16px}
+  .big-arrow{font-size:34px;line-height:1;font-weight:900;color:#ffffff;animation:bonk .8s ease-in-out infinite alternate;flex-shrink:0}
+  @keyframes bonk{
+    0%{transform:translateY(3px)}
+    100%{transform:translateY(-5px)}
+  }
+
+  .top-title{font-size:16px;font-weight:bold;color:#ffffff}
+  .top-sub{font-size:13px;color:#b8b8b8;margin-top:2px}
+
   h1{font-size:22px;color:#ffffff;margin-bottom:4px}
   .sub{color:#9a9a9a;margin-bottom:18px}
   section{margin-bottom:18px}
@@ -26,9 +39,17 @@
 </head>
 <body>
 
-<div class="pointer">
-  <div class="arrow">&#9650; &#9650; &#9650;</div>
-  <div class="hint-text">Вставляйте ссылку в поле выше</div>
+<div class="top-bar">
+  <div class="marquee-wrap">
+    <div class="marquee-inner">ПОЛЕ ДЛЯ ВВОДА ССЫЛОК НАХОДИТСЯ ВЫШЕ В ДРУГОМ ИНТЕРФЕЙСЕ ПЛЕЕРА · ПОЛЕ ДЛЯ ВВОДА ССЫЛОК НАХОДИТСЯ ВЫШЕ В ДРУГОМ ИНТЕРФЕЙСЕ ПЛЕЕРА</div>
+  </div>
+  <div class="top-body">
+    <div class="big-arrow">&uarr;</div>
+    <div>
+      <div class="top-title">Вставляйте ссылку в строку выше</div>
+      <div class="top-sub">Эта страница работает как справка. Для воспроизведения используйте поле ввода в верхнем интерфейсе плеера.</div>
+    </div>
+  </div>
 </div>
 
 <h1>СПРАВКА</h1>
@@ -38,19 +59,19 @@
 <script>
 var E = "https://example.com/";
 var data = [
-  ["Изображения", "Прямые ссылки на картинки.", [
+  ["Изображения", "Поддерживаются прямые URL изображений.", [
     [".jpg / .jpeg", E+"poster.jpg", null],
     [".png", E+"image.png", null],
     [".gif", E+"animation.gif", null],
     [".bmp", E+"image.bmp", null]
   ]],
-  ["Видео", "WebM работает сразу. Для MP4, MOV и MKV нужен кодек.", [
+  ["Видео", "WebM обрабатывается обычным медиапутём. MP4, MOV и MKV требуют кодек.", [
     [".webm", E+"video.webm", null],
     [".mp4", E+"video.mp4", null],
     [".mov", E+"video.mov", null],
     [".mkv", E+"video.mkv", null]
   ]],
-  ["Аудио", "Прямые ссылки на аудиофайлы.", [
+  ["Аудио", "Поддерживаются прямые аудиофайлы.", [
     [".mp3", E+"audio.mp3", null],
     [".wav", E+"audio.wav", null],
     [".ogg", E+"audio.ogg", null],
@@ -58,11 +79,11 @@ var data = [
     [".aac", E+"audio.aac", null],
     [".flac", E+"audio.flac", null]
   ]],
-  ["Потоковое вещание", "Прямые ссылки на потоки HLS и DASH.", [
+  ["Потоковое вещание", "URL манифестов HLS и DASH можно запрашивать напрямую.", [
     [".m3u8", E+"stream.m3u8", null],
     [".mpd", E+"manifest.mpd", null]
   ]],
-  ["Поддерживаемые сайты", "Нажмите на сайт, чтобы перейти на него.", [
+  ["Поддерживаемые сайты", "Нажмите на карточку, чтобы перейти на сайт.", [
     ["YouTube", "https://www.youtube.com/watch?v=VIDEO_ID", "https://www.youtube.com/"],
     ["Twitch", "https://www.twitch.tv/CHANNEL", "https://www.twitch.tv/"],
     ["SoundCloud", "https://soundcloud.com/artist/track", "https://soundcloud.com/"],
