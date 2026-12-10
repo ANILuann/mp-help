@@ -6,25 +6,29 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#16181d;color:#d7dae0;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:20px}
+  .top-hint{display:flex;align-items:center;gap:10px;background:#1e222b;border:1px solid #2e3442;border-left:4px solid #4c8dff;padding:10px 14px;border-radius:4px;margin-bottom:16px;color:#c5ccd9;font-size:13px}
+  .arrow-up{font-size:20px;line-height:1;color:#4c8dff;font-weight:bold;flex-shrink:0}
   h1{font-size:22px;color:#fff;margin-bottom:4px}
-  .sub{color:#8a90a0;margin-bottom:16px}
-  input{width:100%;padding:8px 10px;margin-bottom:16px;background:#22252c;border:1px solid #333844;color:#fff;border-radius:4px;outline:none}
-  input:focus{border-color:#4c8dff}
+  .sub{color:#8a90a0;margin-bottom:18px}
   section{margin-bottom:18px}
   h2{font-size:16px;color:#4c8dff;margin-bottom:2px}
   .note{color:#8a90a0;font-size:12px;margin-bottom:8px}
   .grid{display:flex;flex-wrap:wrap;margin:-4px}
-  .item{width:300px;margin:4px;padding:8px 10px;background:#22252c;border-left:3px solid #4c8dff;border-radius:3px;cursor:pointer}
+  .item{position:relative;width:300px;margin:4px;padding:8px 26px 8px 10px;background:#22252c;border-left:3px solid #4c8dff;border-radius:3px;cursor:pointer;transition:background .12s}
   .item:hover{background:#2a2e37}
+  .item:hover .go{opacity:1;color:#4c8dff}
+  .go{position:absolute;right:9px;top:8px;font-size:13px;color:#6e7687;opacity:.75}
   .name{font-weight:bold;color:#fff}
-  .url{font-family:Consolas,monospace;font-size:12px;color:#9fb4d8;word-break:break-all;user-select:all}
-  .hidden{display:none}
+  .url{font-family:Consolas,monospace;font-size:12px;color:#9fb4d8;word-break:break-all}
 </style>
 </head>
 <body>
+<div class="top-hint">
+  <span class="arrow-up">&#8593;</span>
+  <span>Строка поиска и ввода ссылок находится выше — в другом интерфейсе плеера. Нажмите на карточку, чтобы перейти по ссылке.</span>
+</div>
 <h1>СПРАВКА</h1>
 <div class="sub">Поддерживаемые форматы и URL. Эти примеры соответствуют сервисам URL, реализованным в Media Player.</div>
-<input id="q" placeholder="Поиск...">
 <div id="root"></div>
 
 <script>
@@ -65,30 +69,22 @@ var root = document.getElementById("root"), html = "";
 for (var i = 0; i < data.length; i++) {
   var s = data[i];
   html += '<section><h2>'+s[0]+'</h2><div class="note">'+s[1]+'</div><div class="grid">';
-  for (var j = 0; j < s[2].length; j++)
-    html += '<div class="item"><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+  for (var j = 0; j < s[2].length; j++) {
+    html += '<div class="item" data-url="'+s[2][j][1]+'"><span class="go">&#8599;</span><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+  }
   html += '</div></section>';
 }
 root.innerHTML = html;
 
-// Клик по карточке — выделить URL (Ctrl+C для копирования)
-root.onclick = function (e) {
-  var it = e.target.closest ? e.target.closest(".item") : null;
-  if (!it) return;
-  var r = document.createRange(); r.selectNodeContents(it.querySelector(".url"));
-  var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-};
 
-// Поиск
-document.getElementById("q").oninput = function () {
-  var q = this.value.toLowerCase(), secs = root.getElementsByTagName("section");
-  for (var i = 0; i < secs.length; i++) {
-    var items = secs[i].getElementsByClassName("item"), any = false;
-    for (var j = 0; j < items.length; j++) {
-      var ok = items[j].textContent.toLowerCase().indexOf(q) > -1;
-      items[j].className = "item" + (ok ? "" : " hidden"); if (ok) any = true;
+root.onclick = function (e) {
+  var el = e.target || e.srcElement;
+  while (el && el !== root) {
+    if (el.getAttribute && el.getAttribute("data-url")) {
+      window.location.href = el.getAttribute("data-url");
+      return;
     }
-    secs[i].className = any ? "" : "hidden";
+    el = el.parentNode;
   }
 };
 </script>
