@@ -7,7 +7,7 @@
   *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
   body{background:#0e0e0e;color:#e5e5e5;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:16px 20px}
 
-  .top-bar{background:#151515;border:2px solid #ffffff;margin-bottom:20px;overflow:hidden}
+  .top-bar{background:#151515;border:2px solid #ffffff;margin-bottom:14px;overflow:hidden}
   .marquee-wrap{background:#ffffff;color:#0e0e0e;font-weight:bold;font-size:12px;padding:4px 0;overflow:hidden;white-space:nowrap;border-bottom:2px solid #ffffff}
   .marquee-inner{display:inline-block;padding-left:100%;animation:ticker 12s linear infinite}
   @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
@@ -21,6 +21,12 @@
 
   .top-title{font-size:16px;font-weight:bold;color:#ffffff}
   .top-sub{font-size:13px;color:#b8b8b8;margin-top:2px}
+
+  .req-box{background:#151515;border:1px solid #ffffff;border-left:4px solid #ffffff;padding:10px 14px;margin-bottom:18px}
+  .req-title{font-size:14px;font-weight:bold;color:#ffffff;margin-bottom:3px}
+  .req-text{font-size:13px;color:#cccccc;margin-bottom:6px}
+  .req-link{display:inline-block;color:#ffffff;font-family:Consolas,monospace;font-size:12px;text-decoration:underline;word-break:break-all}
+  .req-link:hover{background:#ffffff;color:#0e0e0e;text-decoration:none}
 
   h1{font-size:22px;color:#ffffff;margin-bottom:4px}
   .sub{color:#9a9a9a;margin-bottom:18px}
@@ -50,6 +56,12 @@
       <div class="top-sub">Эта страница работает как справка. Для воспроизведения используйте поле ввода в верхнем интерфейсе плеера.</div>
     </div>
   </div>
+</div>
+
+<div class="req-box">
+  <div class="req-title">Обязательное требование: GModPatchTool</div>
+  <div class="req-text">Для корректной работы плеера, кодеков и современных сайтов обязательно должен быть установлен GModPatchTool с GitHub.</div>
+  <a class="req-link" href="https://github.com/solsticegamestudios/GModPatchTool/releases">https://github.com/solsticegamestudios/GModPatchTool/releases</a>
 </div>
 
 <h1>СПРАВКА</h1>
