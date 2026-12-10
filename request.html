@@ -5,64 +5,68 @@
 <title>Справка — Media Player</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#16181d;color:#d7dae0;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:20px}
-  .top-hint{display:flex;align-items:center;gap:10px;background:#1e222b;border:1px solid #2e3442;border-left:4px solid #4c8dff;padding:10px 14px;border-radius:4px;margin-bottom:16px;color:#c5ccd9;font-size:13px}
-  .arrow-up{font-size:20px;line-height:1;color:#4c8dff;font-weight:bold;flex-shrink:0}
+  body{background:#16181d;color:#d7dae0;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:16px 20px}
+  .pointer{background:#1d2536;border:2px dashed #4c8dff;border-radius:6px;padding:10px 14px;margin-bottom:18px;text-align:center}
+  .arrow{font-size:28px;line-height:1;color:#4c8dff;font-weight:bold;letter-spacing:12px}
+  .hint-text{color:#fff;font-size:15px;font-weight:bold;margin-top:4px}
   h1{font-size:22px;color:#fff;margin-bottom:4px}
   .sub{color:#8a90a0;margin-bottom:18px}
   section{margin-bottom:18px}
   h2{font-size:16px;color:#4c8dff;margin-bottom:2px}
   .note{color:#8a90a0;font-size:12px;margin-bottom:8px}
   .grid{display:flex;flex-wrap:wrap;margin:-4px}
-  .item{position:relative;width:300px;margin:4px;padding:8px 26px 8px 10px;background:#22252c;border-left:3px solid #4c8dff;border-radius:3px;cursor:pointer;transition:background .12s}
-  .item:hover{background:#2a2e37}
-  .item:hover .go{opacity:1;color:#4c8dff}
-  .go{position:absolute;right:9px;top:8px;font-size:13px;color:#6e7687;opacity:.75}
+  .item{position:relative;width:300px;margin:4px;padding:8px 10px;background:#22252c;border-left:3px solid #4c8dff;border-radius:3px}
+  .item.link{padding-right:26px;cursor:pointer}
+  .item.link:hover{background:#2a2e37}
+  .item.link:hover .go{color:#4c8dff}
+  .go{position:absolute;right:9px;top:8px;font-size:13px;color:#6e7687}
   .name{font-weight:bold;color:#fff}
   .url{font-family:Consolas,monospace;font-size:12px;color:#9fb4d8;word-break:break-all}
 </style>
 </head>
 <body>
-<div class="top-hint">
-  <span class="arrow-up">&#8593;</span>
-  <span>Строка поиска и ввода ссылок находится выше — в другом интерфейсе плеера. Нажмите на карточку, чтобы перейти по ссылке.</span>
+
+<div class="pointer">
+  <div class="arrow">&#9650; &#9650; &#9650;</div>
+  <div class="hint-text">ВСТАВЛЯЙТЕ ССЫЛКУ В ПОЛЕ ВЫШЕ</div>
 </div>
+
 <h1>СПРАВКА</h1>
-<div class="sub">Поддерживаемые форматы и URL. Эти примеры соответствуют сервисам URL, реализованным в Media Player.</div>
+<div class="sub">Поддерживаемые форматы и сайты. Нажмите на нужный сайт ниже, чтобы открыть его.</div>
 <div id="root"></div>
 
 <script>
 var E = "https://example.com/";
 var data = [
-  ["Изображения", "Поддерживаются прямые URL изображений.", [
-    [".jpg / .jpeg", E+"poster.jpg"], [".png", E+"image.png"],
-    [".gif", E+"animation.gif"], [".bmp", E+"image.bmp"]]],
-  ["Видео", "WebM обрабатывается обычным медиапутём. MP4, MOV и MKV требуют кодек.", [
-    [".webm", E+"video.webm"], [".mp4", E+"video.mp4"],
-    [".mov", E+"video.mov"], [".mkv", E+"video.mkv"]]],
-  ["Аудио", "Поддерживаются прямые аудиофайлы.", [
-    [".mp3", E+"audio.mp3"], [".wav", E+"audio.wav"], [".ogg", E+"audio.ogg"],
-    [".m4a", E+"audio.m4a"], [".aac", E+"audio.aac"], [".flac", E+"audio.flac"]]],
-  ["Потоковое вещание", "URL манифестов HLS и DASH можно запрашивать напрямую.", [
-    [".m3u8", E+"stream.m3u8"], [".mpd", E+"manifest.mpd"]]],
-  ["URL поддерживаемых сервисов", "Эти URL соответствуют сервисам, доступным в Media Player.", [
-    ["YouTube", "https://www.youtube.com/watch?v=VIDEO_ID"],
-    ["Twitch", "https://www.twitch.tv/CHANNEL"],
-    ["SoundCloud", "https://soundcloud.com/artist/track"],
-    ["Dailymotion", "https://www.dailymotion.com/video/VIDEO_ID"],
-    ["Rumble", "https://rumble.com/VIDEO_PATH.html"],
-    ["Kick", "https://kick.com/CHANNEL"],
-    ["Kick VOD", "https://kick.com/CHANNEL/videos/UUID"],
-    ["Bilibili", "https://www.bilibili.com/video/VIDEO_ID"],
-    ["Odysee", "https://odysee.com/@channel:1/video:1"],
-    ["Archive.org", "https://archive.org/details/ITEM_ID"],
-    ["VK Video", "https://vkvideo.ru/video-VIDEO_ID"],
-    ["VK Live", "https://vkvideo.ru/live-OWNER_ID"],
-    ["Одноклассники", "https://ok.ru/video/VIDEO_ID"],
-    ["Bitchute", "https://bitchute.com/video/VIDEO_ID"],
-    ["Google Drive", "https://drive.google.com/file/d/FILE_ID/view"],
-    ["MEGA", "https://mega.nz/file/FILE_ID#KEY"],
-    ["XVIDEOS", "https://www.xvideos.com/videoVIDEO_ID/TITLE"]]]
+  ["Изображения", "Поддерживаются прямые ссылки на картинки.", [
+    [".jpg / .jpeg", E+"poster.jpg", false], [".png", E+"image.png", false],
+    [".gif", E+"animation.gif", false], [".bmp", E+"image.bmp", false]]],
+  ["Видео", "WebM работает сразу. Для MP4, MOV и MKV нужен кодек.", [
+    [".webm", E+"video.webm", false], [".mp4", E+"video.mp4", false],
+    [".mov", E+"video.mov", false], [".mkv", E+"video.mkv", false]]],
+  ["Аудио", "Поддерживаются прямые ссылки на аудиофайлы.", [
+    [".mp3", E+"audio.mp3", false], [".wav", E+"audio.wav", false], [".ogg", E+"audio.ogg", false],
+    [".m4a", E+"audio.m4a", false], [".aac", E+"audio.aac", false], [".flac", E+"audio.flac", false]]],
+  ["Потоковое вещание", "Прямые ссылки на потоки HLS и DASH.", [
+    [".m3u8", E+"stream.m3u8", false], [".mpd", E+"manifest.mpd", false]]],
+  ["Поддерживаемые сайты (нажмите для перехода)", "Кликните по карточке, чтобы перейти на сайт и скопировать ссылку на видео.", [
+    ["YouTube", "https://www.youtube.com/watch?v=VIDEO_ID", true],
+    ["Twitch", "https://www.twitch.tv/CHANNEL", true],
+    ["SoundCloud", "https://soundcloud.com/artist/track", true],
+    ["Dailymotion", "https://www.dailymotion.com/video/VIDEO_ID", true],
+    ["Rumble", "https://rumble.com/VIDEO_PATH.html", true],
+    ["Kick", "https://kick.com/CHANNEL", true],
+    ["Kick VOD", "https://kick.com/CHANNEL/videos/UUID", true],
+    ["Bilibili", "https://www.bilibili.com/video/VIDEO_ID", true],
+    ["Odysee", "https://odysee.com/@channel:1/video:1", true],
+    ["Archive.org", "https://archive.org/details/ITEM_ID", true],
+    ["VK Video", "https://vkvideo.ru/video-VIDEO_ID", true],
+    ["VK Live", "https://vkvideo.ru/live-OWNER_ID", true],
+    ["Одноклассники", "https://ok.ru/video/VIDEO_ID", true],
+    ["Bitchute", "https://bitchute.com/video/VIDEO_ID", true],
+    ["Google Drive", "https://drive.google.com/file/d/FILE_ID/view", true],
+    ["MEGA", "https://mega.nz/file/FILE_ID#KEY", true],
+    ["XVIDEOS", "https://www.xvideos.com/videoVIDEO_ID/TITLE", true]]]
 ];
 
 var root = document.getElementById("root"), html = "";
@@ -70,7 +74,12 @@ for (var i = 0; i < data.length; i++) {
   var s = data[i];
   html += '<section><h2>'+s[0]+'</h2><div class="note">'+s[1]+'</div><div class="grid">';
   for (var j = 0; j < s[2].length; j++) {
-    html += '<div class="item" data-url="'+s[2][j][1]+'"><span class="go">&#8599;</span><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+    var isLink = s[2][j][2];
+    if (isLink) {
+      html += '<div class="item link" data-url="'+s[2][j][1]+'"><span class="go">&#8599;</span><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+    } else {
+      html += '<div class="item"><div class="name">'+s[2][j][0]+'</div><div class="url">'+s[2][j][1]+'</div></div>';
+    }
   }
   html += '</div></section>';
 }
