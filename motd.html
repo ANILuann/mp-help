@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровой #GS — MOTD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --black: rgba(0, 0, 0, 1);
+      --line: rgba(78, 78, 78, 1);
+      --track: rgba(40, 40, 40, 1);
+      --dim: rgba(128, 128, 128, 1);
+      --mid: rgba(178, 178, 178, 1);
+      --light: rgba(226, 226, 226, 1);
+      --white: rgba(255, 255, 255, 1);
+      --tag: rgba(0, 0, 0, 0.745);       
+      --row: rgba(255, 255, 255, 0.039);    
+      --rowHover: rgba(255, 255, 255, 0.086); 
+      --rowMe: rgba(255, 255, 255, 0.133);  
+      --bg: rgba(8, 8, 8, 0.549);           
+      --panel: rgba(8, 8, 8, 0.82);         
+      --scrim: rgba(0, 0, 0, 0.314);       
+    }
+
+    * {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090909;
+      color: var(--light);
+      user-select: none;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(34, 34, 34, 0.45) 0%, rgba(5, 5, 5, 0.96) 88%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .motd-window {
+      width: min(1220px, 96vw);
+      height: min(675px, 94vh);
+      background-color: var(--panel);
+      border: 1px solid rgba(78, 78, 78, 0.55);
+      border-top: 2px solid var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .hud-tag {
+      background-color: var(--tag);
+      border: 1px solid var(--line);
+      color: var(--light);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+
+    .hud-btn {
+      background-color: var(--track);
+      color: var(--mid);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      text-decoration: none;
+    }
+
+    .hud-btn:hover {
+      background-color: var(--rowHover);
+      color: var(--white);
+    }
+
+    .hud-btn-white {
+      background-color: var(--white);
+      color: var(--black);
+      border: 1px solid var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      text-decoration: none;
+    }
+
+    .hud-btn-white:hover {
+      background-color: var(--light);
+      border-color: var(--light);
+    }
+
+    .hud-row {
+      background-color: var(--row);
+      border-bottom: 1px solid rgba(78, 78, 78, 0.28);
+      transition: background-color 0.1s ease;
+    }
+
+    .hud-row:hover {
+      background-color: var(--rowHover);
+    }
+
+    .hud-row-me {
+      background-color: var(--rowMe);
+      border-left: 2px solid var(--white);
+    }
+
+    .micro-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .code-badge {
+      background-color: var(--tag);
+      border: 1px solid var(--line);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0px 5px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--black);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--white);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="motd-window">
+
+    <header class="px-5 py-3.5 border-b border-[#4e4e4e]/60 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-xl font-extrabold text-white tracking-tight leading-none">
+            Игровой #GS
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="hud-tag">Sandbox</span>
+          <span class="hud-tag">PVP / BUILD</span>
+          <span class="hud-tag mono">33 TICK</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1454689389" target="_blank" rel="noopener noreferrer" class="hud-btn">
+          КОНТЕНТ
+        </a>
+        <a href="https://discord.gg/dRDDsBUQAY" target="_blank" rel="noopener noreferrer" class="hud-btn-white">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          DISCORD
+        </a>
+
+        <div class="hidden sm:flex flex-col items-end pl-3 ml-1 border-l border-[#4e4e4e]/60 min-w-[115px]">
+          <div class="flex items-baseline gap-1.5">
+            <span id="motd-clock" class="mono text-lg font-extrabold text-white leading-none">19:29</span>
+            <span id="motd-sec" class="mono text-[11px] font-bold text-[#808080] leading-none">00</span>
+          </div>
+          <div class="w-full h-[2px] bg-[#282828] my-1">
+            <div id="motd-sec-bar" class="h-full bg-white transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="motd-date" class="micro-label text-[9px] text-[#b2b2b2]">ВОСКРЕСЕНЬЕ</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="px-5 py-2 bg-white/[0.06] border-b border-[#4e4e4e]/50 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-white">
+        <span class="inline-block w-1.5 h-1.5 bg-white shrink-0"></span>
+        <span>Добро пожаловать на <strong>Игровой #GS</strong>. Соблюдайте правила сервера и приятной игры.</span>
+      </div>
+      <span class="micro-label hidden md:inline shrink-0">MOTD // ИНФОРМАЦИЯ</span>
+    </div>
+
+    <main class="flex-1 grid grid-cols-12 gap-4 px-5 py-3.5 overflow-hidden">
+
+      <section class="col-span-12 lg:col-span-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-1.5 border-b border-[#4e4e4e]/60">
+            <span class="micro-label text-[#e2e2e2]">ПРАВИЛА СЕРВЕРА</span>
+            <span class="micro-label">ПУНКТЫ 01 — 10</span>
+          </div>
+
+          <div class="border-x border-t border-[#4e4e4e]/40 mt-1.5">
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">01</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещен спам/флуд/чушь.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">02</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено рекламирование других серверов или сообществ.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">03</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено размещение контента для взрослых (18+/NSFW).</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">04</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещены угрозы/оскорбления/провокации участников сервера.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">05</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено использование багов сервера/игры/аддона.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">06</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено злоупотребление PAC3/OUTFITTER/ULX/E2/WIRE/BUILD.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">07</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено использование стороннего ПО.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">08</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено причинять вред серверу/игровой среде.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">09</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено блокировать спавн/постройки/игроков.</span>
+            </div>
+            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
+              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">10</span>
+              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено убивать/толкать игроков сущностями.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="col-span-12 lg:col-span-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between pb-1.5 border-b border-[#4e4e4e]/60">
+            <span class="micro-label text-[#e2e2e2]">ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ</span>
+            <span class="micro-label">ПАМЯТКА</span>
+          </div>
+
+          <div class="space-y-2 mt-2">
+            <div class="hud-row px-3 py-2.5 border border-[#4e4e4e]/40 text-[12px] text-[#e2e2e2] leading-snug">
+              Для корректного отображения тяжеловесных аддонов подпишитесь на коллекцию контента сервера.
+            </div>
+            <div class="hud-row px-3 py-2.5 border border-[#4e4e4e]/40 text-[12px] text-[#e2e2e2] leading-snug">
+              Сменить игровой режим можно командами в чате: <span class="code-badge">!build</span> или <span class="code-badge">!pvp</span>.
+            </div>
+            <div class="hud-row px-3 py-2.5 border border-[#4e4e4e]/40 text-[12px] text-[#e2e2e2] leading-snug">
+              По умолчанию <span class="code-badge">PAC3</span> отключен. Включить его можно через настройки <span class="code-badge">F4</span> в пункте «Команды».
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between pb-1.5 border-b border-[#4e4e4e]/60">
+            <span class="micro-label text-[#e2e2e2]">КОНТАКТЫ И РЕСУРСЫ</span>
+            <span class="micro-label">ССЫЛКИ</span>
+          </div>
+          <div class="space-y-2 mt-2">
+            <div class="hud-row hud-row-me px-3 py-2.5 border border-[#4e4e4e]/50 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="micro-label text-white">DISCORD СЕРВЕРА</div>
+                <a href="https://discord.gg/dRDDsBUQAY" target="_blank" rel="noopener noreferrer" class="mono text-[11.5px] text-[#e2e2e2] hover:text-white underline decoration-[#4e4e4e] truncate block mt-0.5">
+                  https://discord.gg/dRDDsBUQAY
+                </a>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://discord.gg/dRDDsBUQAY" target="_blank" rel="noopener noreferrer" class="hud-btn py-1.5 px-2.5 text-[10px]">
+                  ОТКРЫТЬ
+                </a>
+                <button type="button" onclick="copyLink(this, 'https://discord.gg/dRDDsBUQAY', 'Ссылка на Discord скопирована')" class="hud-btn py-1.5 px-2.5 text-[10px]">
+                  КОПИРОВАТЬ
+                </button>
+              </div>
+            </div>
+
+            <!-- Steam Workshop -->
+            <div class="hud-row px-3 py-2.5 border border-[#4e4e4e]/50 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="micro-label text-white">КОНТЕНТ STEAM WORKSHOP</div>
+                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1454689389" target="_blank" rel="noopener noreferrer" class="mono text-[11px] text-[#b2b2b2] hover:text-white underline decoration-[#4e4e4e] truncate block mt-0.5">
+                  steamcommunity.com/sharedfiles/filedetails/?id=1454689389
+                </a>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1454689389" target="_blank" rel="noopener noreferrer" class="hud-btn py-1.5 px-2.5 text-[10px]">
+                  ПОДПИСАТЬСЯ
+                </a>
+                <button type="button" onclick="copyLink(this, 'https://steamcommunity.com/sharedfiles/filedetails/?id=1454689389', 'Ссылка на контент скопирована')" class="hud-btn py-1.5 px-2.5 text-[10px]">
+                  КОПИРОВАТЬ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+
+    <footer class="px-5 py-2 border-t border-[#4e4e4e]/60 bg-black/40 flex items-center justify-between text-[11px] shrink-0">
+      <div class="flex flex-wrap items-center gap-3 text-[#b2b2b2] mono">
+        <span>РЕЖИМ: <strong class="text-white">SANDBOX</strong></span>
+        <span class="text-[#4e4e4e]">|</span>
+        <span>ТИКРЕЙТ: <strong class="text-white">33</strong></span>
+        <span class="text-[#4e4e4e]">|</span>
+        <span>КОМАНДЫ: <strong class="text-white">!BUILD / !PVP</strong></span>
+      </div>
+      <div class="micro-label text-[#808080]">
+        ИГРОВОЙ #GS // ULX MOTD
+      </div>
+    </footer>
+
+  </div>
+
+
+  <div id="toast" role="status">
+    <span class="inline-block w-1.5 h-1.5 bg-white"></span>
+    <span id="toast-msg">Скопировано</span>
+  </div>
+
+  <script>
+
+    const DAYS_RU = ['ВОСКРЕСЕНЬЕ', 'ПОНЕДЕЛЬНИК', 'ВТОРНИК', 'СРЕДА', 'ЧЕТВЕРГ', 'ПЯТНИЦА', 'СУББОТА'];
+    const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = now.getSeconds();
+
+      const clockEl = document.getElementById('motd-clock');
+      const secEl = document.getElementById('motd-sec');
+      const barEl = document.getElementById('motd-sec-bar');
+      const dateEl = document.getElementById('motd-date');
+
+      if (clockEl) clockEl.textContent = h + ':' + m;
+      if (secEl) secEl.textContent = String(s).padStart(2, '0');
+      if (barEl) barEl.style.width = ((s / 59) * 100) + '%';
+      if (dateEl) dateEl.textContent = `${DAYS_RU[now.getDay()]} · ${now.getDate()} ${MONTHS_RU[now.getMonth()]}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+
+    let toastTimer = null;
+    function copyLink(btn, text, label) {
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'СКОПИРОВАНО';
+          btn.style.backgroundColor = 'var(--white)';
+          btn.style.color = 'var(--black)';
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+          }, 1600);
+        }
+      } catch (e) {
+        showToast('Не удалось скопировать');
+      }
+      document.body.removeChild(input);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
