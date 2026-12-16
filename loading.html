@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровой #GS — Загрузка</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: rgba(0, 0, 0, 1);
+      --line: rgba(78, 78, 78, 1);
+      --track: rgba(40, 40, 40, 1);
+      --dim: rgba(128, 128, 128, 1);
+      --mid: rgba(178, 178, 178, 1);
+      --light: rgba(226, 226, 226, 1);
+      --white: rgba(255, 255, 255, 1);
+      --tag: rgba(0, 0, 0, 0.745);
+      --row: rgba(255, 255, 255, 0.039);
+      --panel: rgba(8, 8, 8, 0.86);
+    }
+
+    * {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090909;
+      color: var(--light);
+      user-select: none;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(34, 34, 34, 0.45) 0%, rgba(5, 5, 5, 0.96) 88%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loader-window {
+      width: min(560px, 94vw);
+      background-color: var(--panel);
+      border: 1px solid rgba(78, 78, 78, 0.55);
+      border-top: 2px solid var(--white);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-tag {
+      background-color: var(--tag);
+      border: 1px solid var(--line);
+      color: var(--light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+
+    .micro-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .meta-cell {
+      background-color: var(--row);
+      border: 1px solid rgba(78, 78, 78, 0.35);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: var(--track);
+      border: 1px solid rgba(78, 78, 78, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      background-color: var(--white);
+      transition: width 0.2s ease-out;
+    }
+
+    /* Цикличная анимация, пока GMod не передал точное число файлов */
+    .progress-bar.indeterminate {
+      width: 30%;
+      transition: none;
+      animation: indeterminate 1.45s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+    }
+
+    @keyframes indeterminate {
+      0% {
+        left: -35%;
+        width: 24%;
+      }
+      50% {
+        width: 44%;
+      }
+      100% {
+        left: 100%;
+        width: 24%;
+      }
+    }
+
+    .pulse-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--white);
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to {
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader-window">
+    <!-- Шапка -->
+    <div class="px-5 py-4 border-b border-[#4e4e4e]/60 flex items-center justify-between gap-4">
+      <div class="flex flex-col gap-1.5 min-w-0">
+        <div class="flex items-center gap-2.5">
+          <span class="pulse-square shrink-0"></span>
+          <h1 id="server-name" class="text-lg font-extrabold text-white tracking-tight leading-none truncate">
+            Игровой #GS
+          </h1>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="gamemode-tag" class="hud-tag">SANDBOX</span>
+          <span class="hud-tag mono">CONNECTING</span>
+        </div>
+      </div>
+
+      <div class="text-right shrink-0">
+        <div id="percent-text" class="mono text-xl font-extrabold text-white leading-none">
+          ---%
+        </div>
+        <div id="files-text" class="micro-label mono mt-1">
+          ОЖИДАНИЕ
+        </div>
+      </div>
+    </div>
+
+    <!-- Основной блок статуса -->
+    <div class="px-5 py-4 flex flex-col gap-3.5">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="micro-label text-[#b2b2b2]">СТАТУС ПОДКЛЮЧЕНИЯ</span>
+          <span id="status-code" class="micro-label mono">INIT</span>
+        </div>
+        <div id="status-text" class="text-[13px] font-semibold text-white truncate">
+          Установка соединения с сервером...
+        </div>
+      </div>
+
+      <!-- Полоса прогресса -->
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar indeterminate"></div>
+      </div>
+
+      <!-- Текущий скачиваемый файл -->
+      <div class="flex items-center justify-between gap-3 text-[11px] mono bg-black/50 border border-[#4e4e4e]/40 px-3 py-1.5">
+        <span class="text-[#808080] shrink-0">ФАЙЛ:</span>
+        <span id="file-text" class="text-[#e2e2e2] truncate">—</span>
+      </div>
+
+      <!-- Сетка параметров из URL / GMod -->
+      <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+        <div class="meta-cell">
+          <span class="micro-label">КАРТА</span>
+          <span id="map-name" class="mono text-[12px] font-bold text-white truncate">—</span>
+        </div>
+        <div class="meta-cell">
+          <span class="micro-label">STEAMID64</span>
+          <span id="steam-id" class="mono text-[12px] font-bold text-white truncate">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нижняя панель -->
+    <div class="px-5 py-2 border-t border-[#4e4e4e]/60 bg-black/40 flex items-center justify-between text-[10px] mono text-[#808080]">
+      <span>GMOD // LOADING SCREEN</span>
+      <span id="players-info">SLOTS: —</span>
+    </div>
+  </div>
+
+  <script>
+    const elServerName = document.getElementById('server-name');
+    const elGamemode   = document.getElementById('gamemode-tag');
+    const elPercent    = document.getElementById('percent-text');
+    const elFiles      = document.getElementById('files-text');
+    const elStatusCode = document.getElementById('status-code');
+    const elStatus     = document.getElementById('status-text');
+    const elBar        = document.getElementById('progress-bar');
+    const elFile       = document.getElementById('file-text');
+    const elMap        = document.getElementById('map-name');
+    const elSteamId    = document.getElementById('steam-id');
+    const elPlayers    = document.getElementById('players-info');
+
+    let filesTotal = 0;
+    let filesNeeded = 0;
+
+    // Чтение ?map=%m&steamid=%s из sv_loadingurl
+    const params = new URLSearchParams(window.location.search);
+    const urlMap = params.get('map');
+    const urlSteam = params.get('steamid') || params.get('id');
+
+    if (urlMap && !urlMap.startsWith('%')) elMap.textContent = urlMap;
+    if (urlSteam && !urlSteam.startsWith('%')) elSteamId.textContent = urlSteam;
+
+    function updateProgress() {
+      if (filesTotal > 0) {
+        const downloaded = Math.max(0, filesTotal - filesNeeded);
+        const pct = Math.min(100, Math.round((downloaded / filesTotal) * 100));
+
+        elBar.classList.remove('indeterminate');
+        elBar.style.width = pct + '%';
+        elPercent.textContent = String(pct).padStart(3, '0') + '%';
+        elFiles.textContent = downloaded + ' / ' + filesTotal;
+      } else {
+        elBar.classList.add('indeterminate');
+        elBar.style.width = '';
+        elPercent.textContent = '---%';
+      }
+    }
+
+    // Стандартные коллбэки клиента Garry's Mod
+    window.GameDetails = function(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
+      if (servername) elServerName.textContent = servername;
+      if (mapname) elMap.textContent = mapname;
+      if (steamid) elSteamId.textContent = steamid;
+      if (gamemode) elGamemode.textContent = gamemode.toUpperCase();
+      if (maxplayers) elPlayers.textContent = 'MAX PLAYERS: ' + maxplayers;
+    };
+
+    window.SetFilesTotal = function(total) {
+      filesTotal = parseInt(total, 10) || 0;
+      updateProgress();
+    };
+
+    window.SetFilesNeeded = function(needed) {
+      filesNeeded = parseInt(needed, 10) || 0;
+      updateProgress();
+    };
+
+    window.DownloadingFile = function(fileName) {
+      if (!fileName) return;
+      elFile.textContent = fileName;
+      elStatusCode.textContent = 'DOWNLOAD';
+      elStatus.textContent = 'Загрузка ресурсов сервера...';
+    };
+
+    const STATUS_MAP = {
+      'Retrieving server info...': ['INFO', 'Получение информации о сервере...'],
+      'Getting addon info...': ['WORKSHOP', 'Проверка аддонов Workshop...'],
+      'Mounting Addons': ['MOUNT', 'Монтирование аддонов...'],
+      'Workshop Complete': ['WORKSHOP', 'Аддоны Workshop загружены'],
+      'Sending client info...': ['CLIENT', 'Отправка данных клиента...'],
+      'Client info sent!': ['CLIENT', 'Данные клиента отправлены'],
+      'Starting Lua...': ['LUA', 'Инициализация Lua-скриптов...'],
+      'Lua Started!': ['READY', 'Lua запущен, вход в игру...']
+    };
+
+    window.SetStatusChanged = function(status) {
+      if (!status) return;
+      const mapped = STATUS_MAP[status];
+      if (mapped) {
+        elStatusCode.textContent = mapped[0];
+        elStatus.textContent = mapped[1];
+      } else {
+        elStatusCode.textContent = 'SYNC';
+        elStatus.textContent = status;
+      }
+
+      if (status === 'Sending client info...' || status === 'Starting Lua...' || status === 'Lua Started!') {
+        elBar.classList.remove('indeterminate');
+        elBar.style.width = '100%';
+        elPercent.textContent = '100%';
+        elFile.textContent = 'Завершено';
+      }
+    };
+  </script>
+</body>
+</html>
