@@ -61,6 +61,10 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
     .motd-window {
       width: min(1220px, 96vw);
       height: min(675px, 94vh);
@@ -286,17 +290,17 @@
       </section>
     </main>
 
-    <footer class="px-5 py-2 border-t border-[#4e4e4e]/60 bg-black/40 flex items-center justify-between text-[11px] shrink-0">
-      <div class="flex flex-wrap items-center gap-3 text-[#b2b2b2] mono">
-        <span>РЕЖИМ: <strong class="text-white">SANDBOX</strong></span>
-        <span class="text-[#4e4e4e]">|</span>
-        <span>ТИКРЕЙТ: <strong class="text-white">33</strong></span>
-        <span class="text-[#4e4e4e]">|</span>
-        <span>КАРТА: <strong id="map" class="text-white">—</strong></span>
-        <span class="text-[#4e4e4e]">|</span>
-        <span>STEAMID: <strong id="sid" class="text-white select-text">—</strong></span>
+    <footer class="px-5 py-2 border-t border-[#4e4e4e]/60 bg-black/40 flex items-center justify-between gap-4 text-[11px] font-semibold leading-none shrink-0">
+      <div class="flex flex-wrap items-center gap-3 text-[#b2b2b2] tabular-nums">
+        <span>РЕЖИМ: <span class="font-bold text-white">SANDBOX</span></span>
+        <span class="text-[#4e4e4e] font-normal">|</span>
+        <span>ТИКРЕЙТ: <span class="font-bold text-white">33</span></span>
+        <span class="text-[#4e4e4e] font-normal">|</span>
+        <span>КАРТА: <span id="map" class="font-bold text-white">—</span></span>
+        <span class="text-[#4e4e4e] font-normal">|</span>
+        <span>STEAMID: <span id="sid" class="font-bold text-white select-text">—</span></span>
       </div>
-      <div class="micro-label text-[#808080]">
+      <div class="text-[11px] font-bold tracking-[0.06em] uppercase text-[#808080] shrink-0">
         ИГРОВОЙ #GS // ULX MOTD
       </div>
     </footer>
@@ -394,3 +398,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2]
