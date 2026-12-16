@@ -85,51 +85,15 @@
       line-height: 1.2;
     }
 
-    .hud-btn {
-      background-color: var(--track);
-      color: var(--mid);
-      border: 1px solid var(--line);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 7px 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
-      text-decoration: none;
+    .hud-btn, .hud-btn-white {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 7px 14px; border: 1px solid var(--line); background: var(--track); color: var(--mid);
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; transition: .12s;
     }
-
-    .hud-btn:hover {
-      background-color: var(--rowHover);
-      color: var(--white);
-    }
-
-    .hud-btn-white {
-      background-color: var(--white);
-      color: var(--black);
-      border: 1px solid var(--white);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 7px 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: background-color 0.12s ease;
-      text-decoration: none;
-    }
-
-    .hud-btn-white:hover {
-      background-color: var(--light);
-      border-color: var(--light);
-    }
+    .hud-btn:hover { background: var(--rowHover); color: var(--white); }
+    .hud-btn-white { background: var(--white); border-color: var(--white); color: var(--black); font-weight: 800; padding: 7px 16px; }
+    .hud-btn-white:hover { background: var(--light); border-color: var(--light); }
 
     .hud-row {
       background-color: var(--row);
@@ -221,7 +185,7 @@
         </a>
 
         <div class="hidden sm:flex flex-col items-end pl-3 ml-1 border-l border-[#4e4e4e]/60 min-w-[115px]">
-          <div class="flex items-baseline gap-1.5">
+          <div class="self-stretch flex items-baseline justify-between">
             <span id="motd-clock" class="mono text-lg font-extrabold text-white leading-none">19:29</span>
             <span id="motd-sec" class="mono text-[11px] font-bold text-[#808080] leading-none">00</span>
           </div>
@@ -241,7 +205,7 @@
       <span class="micro-label hidden md:inline shrink-0">MOTD // ИНФОРМАЦИЯ</span>
     </div>
 
-    <main class="flex-1 grid grid-cols-12 gap-4 px-5 py-3.5 overflow-hidden">
+    <main class="flex-1 grid grid-cols-12 gap-4 px-5 py-3.5 overflow-y-auto">
 
       <section class="col-span-12 lg:col-span-7 flex flex-col justify-between">
         <div>
@@ -250,48 +214,7 @@
             <span class="micro-label">ПУНКТЫ 01 — 10</span>
           </div>
 
-          <div class="border-x border-t border-[#4e4e4e]/40 mt-1.5">
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">01</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещен спам/флуд/чушь.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">02</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено рекламирование других серверов или сообществ.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">03</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено размещение контента для взрослых (18+/NSFW).</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">04</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещены угрозы/оскорбления/провокации участников сервера.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">05</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено использование багов сервера/игры/аддона.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">06</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено злоупотребление PAC3/OUTFITTER/ULX/E2/WIRE/BUILD.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">07</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено использование стороннего ПО.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">08</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено причинять вред серверу/игровой среде.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">09</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено блокировать спавн/постройки/игроков.</span>
-            </div>
-            <div class="hud-row flex items-center gap-3 px-3 py-[6px]">
-              <span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">10</span>
-              <span class="text-[12.5px] font-medium text-[#e2e2e2]">Запрещено убивать/толкать игроков сущностями.</span>
-            </div>
-          </div>
+          <div id="rules" class="border-x border-t border-[#4e4e4e]/40 mt-1.5"></div>
         </div>
       </section>
       <section class="col-span-12 lg:col-span-5 flex flex-col justify-between gap-3">
@@ -311,6 +234,12 @@
             <div class="hud-row px-3 py-2.5 border border-[#4e4e4e]/40 text-[12px] text-[#e2e2e2] leading-snug">
               По умолчанию <span class="code-badge">PAC3</span> отключен. Включить его можно через настройки <span class="code-badge">F4</span> в пункте «Команды».
             </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-2 text-[12px]">
+            <div class="hud-row px-3 py-1.5 border border-[#4e4e4e]/40 flex justify-between items-center gap-2">Смена карты<span class="code-badge">!rtv</span></div>
+            <div class="hud-row px-3 py-1.5 border border-[#4e4e4e]/40 flex justify-between items-center gap-2">Панель настроек<span class="code-badge">F4</span></div>
+            <div class="hud-row px-3 py-1.5 border border-[#4e4e4e]/40 flex justify-between items-center gap-2">Очистка карты<span class="code-badge">!clean</span></div>
+            <div class="hud-row px-3 py-1.5 border border-[#4e4e4e]/40 flex justify-between items-center gap-2">Вид от 3 лица<span class="code-badge">F3</span></div>
           </div>
         </div>
         <div>
@@ -335,8 +264,6 @@
                 </button>
               </div>
             </div>
-
-            <!-- Steam Workshop -->
             <div class="hud-row px-3 py-2.5 border border-[#4e4e4e]/50 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="micro-label text-white">КОНТЕНТ STEAM WORKSHOP</div>
@@ -359,14 +286,15 @@
       </section>
     </main>
 
-
     <footer class="px-5 py-2 border-t border-[#4e4e4e]/60 bg-black/40 flex items-center justify-between text-[11px] shrink-0">
       <div class="flex flex-wrap items-center gap-3 text-[#b2b2b2] mono">
         <span>РЕЖИМ: <strong class="text-white">SANDBOX</strong></span>
         <span class="text-[#4e4e4e]">|</span>
         <span>ТИКРЕЙТ: <strong class="text-white">33</strong></span>
         <span class="text-[#4e4e4e]">|</span>
-        <span>КОМАНДЫ: <strong class="text-white">!BUILD / !PVP</strong></span>
+        <span>КАРТА: <strong id="map" class="text-white">—</strong></span>
+        <span class="text-[#4e4e4e]">|</span>
+        <span>STEAMID: <strong id="sid" class="text-white select-text">—</strong></span>
       </div>
       <div class="micro-label text-[#808080]">
         ИГРОВОЙ #GS // ULX MOTD
@@ -375,13 +303,35 @@
 
   </div>
 
-
   <div id="toast" role="status">
     <span class="inline-block w-1.5 h-1.5 bg-white"></span>
     <span id="toast-msg">Скопировано</span>
   </div>
 
   <script>
+
+    const RULES = [
+      'Запрещен спам/флуд/чушь.',
+      'Запрещено рекламирование других серверов или сообществ.',
+      'Запрещено размещение контента для взрослых (18+/NSFW).',
+      'Запрещены угрозы/оскорбления/провокации участников сервера.',
+      'Запрещено использование багов сервера/игры/аддона.',
+      'Запрещено злоупотребление PAC3/OUTFITTER/ULX/E2/WIRE/BUILD.',
+      'Запрещено использование стороннего ПО.',
+      'Запрещено причинять вред серверу/игровой среде.',
+      'Запрещено блокировать спавн/постройки/игроков.',
+      'Запрещено убивать/толкать игроков сущностями.',
+    ];
+    document.getElementById('rules').innerHTML = RULES.map((r, i) =>
+      `<div class="hud-row flex items-center gap-3 px-3 py-[6px]"><span class="mono text-[11px] font-bold text-[#808080] w-5 shrink-0">${String(i + 1).padStart(2, '0')}</span><span class="text-[12.5px] font-medium">${r}</span></div>`
+    ).join('');
+
+    // ?map=%curmap%&id=%steamid% подставляет ULX
+    const params = new URLSearchParams(location.search);
+    for (const [key, el] of [['map', 'map'], ['id', 'sid']]) {
+      const v = params.get(key);
+      if (v && !v.startsWith('%')) document.getElementById(el).textContent = v;
+    }
 
     const DAYS_RU = ['ВОСКРЕСЕНЬЕ', 'ПОНЕДЕЛЬНИК', 'ВТОРНИК', 'СРЕДА', 'ЧЕТВЕРГ', 'ПЯТНИЦА', 'СУББОТА'];
     const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -404,7 +354,6 @@
     }
     updateClock();
     setInterval(updateClock, 1000);
-
 
     let toastTimer = null;
     function copyLink(btn, text, label) {
