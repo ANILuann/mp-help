@@ -71,13 +71,17 @@
       border: 1px solid var(--line);
       color: var(--light);
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 500;
       padding: 2px 7px;
       display: inline-flex;
       align-items: center;
       line-height: 1.2;
+    }
+
+    .hud-tag-upper {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .micro-label {
@@ -117,7 +121,6 @@
       transition: width 0.2s ease-out;
     }
 
-    /* Цикличная анимация, пока GMod не передал точное число файлов */
     .progress-bar.indeterminate {
       width: 30%;
       transition: none;
@@ -155,7 +158,6 @@
 <body>
 
   <div class="loader-window">
-    <!-- Шапка -->
     <div class="px-5 py-4 border-b border-[#4e4e4e]/60 flex items-center justify-between gap-4">
       <div class="flex flex-col gap-1.5 min-w-0">
         <div class="flex items-center gap-2.5">
@@ -165,8 +167,8 @@
           </h1>
         </div>
         <div class="flex items-center gap-1.5">
-          <span id="gamemode-tag" class="hud-tag">SANDBOX</span>
-          <span class="hud-tag mono">CONNECTING</span>
+          <span id="gamemode-tag" class="hud-tag font-normal text-[#e2e2e2]">Sandbox</span>
+          <span class="hud-tag hud-tag-upper mono">CONNECTING</span>
         </div>
       </div>
 
@@ -180,7 +182,6 @@
       </div>
     </div>
 
-    <!-- Основной блок статуса -->
     <div class="px-5 py-4 flex flex-col gap-3.5">
       <div class="flex flex-col gap-1.5">
         <div class="flex items-center justify-between gap-2">
@@ -192,18 +193,15 @@
         </div>
       </div>
 
-      <!-- Полоса прогресса -->
       <div class="progress-track">
         <div id="progress-bar" class="progress-bar indeterminate"></div>
       </div>
 
-      <!-- Текущий скачиваемый файл -->
       <div class="flex items-center justify-between gap-3 text-[11px] mono bg-black/50 border border-[#4e4e4e]/40 px-3 py-1.5">
         <span class="text-[#808080] shrink-0">ФАЙЛ:</span>
         <span id="file-text" class="text-[#e2e2e2] truncate">—</span>
       </div>
 
-      <!-- Сетка параметров из URL / GMod -->
       <div class="grid grid-cols-2 gap-2.5 pt-0.5">
         <div class="meta-cell">
           <span class="micro-label">КАРТА</span>
@@ -216,7 +214,6 @@
       </div>
     </div>
 
-    <!-- Нижняя панель -->
     <div class="px-5 py-2 border-t border-[#4e4e4e]/60 bg-black/40 flex items-center justify-between text-[10px] mono text-[#808080]">
       <span>GMOD // LOADING SCREEN</span>
       <span id="players-info">SLOTS: —</span>
@@ -239,7 +236,13 @@
     let filesTotal = 0;
     let filesNeeded = 0;
 
-    // Чтение ?map=%m&steamid=%s из sv_loadingurl
+    function formatGamemode(mode) {
+      if (!mode) return 'Sandbox';
+      const clean = String(mode).trim();
+      if (clean.toLowerCase() === 'sandbox') return 'Sandbox';
+      return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+    }
+
     const params = new URLSearchParams(window.location.search);
     const urlMap = params.get('map');
     const urlSteam = params.get('steamid') || params.get('id');
@@ -263,13 +266,12 @@
       }
     }
 
-    // Стандартные коллбэки клиента Garry's Mod
     window.GameDetails = function(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
       if (servername) elServerName.textContent = servername;
       if (mapname) elMap.textContent = mapname;
       if (steamid) elSteamId.textContent = steamid;
-      if (gamemode) elGamemode.textContent = gamemode.toUpperCase();
-      if (maxplayers) elPlayers.textContent = 'MAX PLAYERS: ' + maxplayers;
+      if (gamemode) elGamemode.textContent = formatGamemode(gamemode);
+      if (maxplayers) elPlayers.textContent = 'SLOTS: ' + maxplayers;
     };
 
     window.SetFilesTotal = function(total) {
