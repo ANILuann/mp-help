@@ -7,24 +7,33 @@
   *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
   body{background:#0e0e0e;color:#e5e5e5;font:14px/1.4 Segoe UI,Arial,sans-serif;padding:16px 20px}
 
-  .top-bar{background:#151515;border:2px solid #ffffff;margin-bottom:14px;overflow:hidden}
-  .marquee-wrap{background:#ffffff;color:#0e0e0e;font-weight:bold;font-size:12px;padding:4px 0;overflow:hidden;white-space:nowrap;border-bottom:2px solid #ffffff}
-  .marquee-inner{display:inline-block;padding-left:100%;animation:ticker 12s linear infinite}
-  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+  .request-bar{background:#151515;border:2px solid #ffffff;padding:12px 14px;margin-bottom:14px}
+  .request-label{font-size:12px;font-weight:bold;color:#ffffff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+  .request-row{display:flex;gap:8px;align-items:stretch}
+  .input-wrap{position:relative;flex:1;display:flex}
+  #urlinput{width:100%;background:#0e0e0e;border:1px solid #555555;color:#ffffff;font:14px Consolas,monospace;padding:9px 34px 9px 12px;outline:none}
+  #urlinput:focus{border-color:#ffffff}
+  #urlinput::placeholder{color:#666666}
+  #clear-btn{position:absolute;right:0;top:0;bottom:0;width:32px;background:transparent;border:none;color:#888888;font-size:16px;cursor:pointer;display:none}
+  #clear-btn:hover{color:#ffffff}
+  #clear-btn.visible{display:block}
+  #submit-btn{background:#ffffff;color:#0e0e0e;border:1px solid #ffffff;font:bold 13px Segoe UI,Arial,sans-serif;padding:0 20px;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
+  #submit-btn:hover{background:#0e0e0e;color:#ffffff}
+  #submit-btn:disabled{opacity:.5;cursor:default}
 
-  .top-body{display:flex;align-items:center;gap:16px;padding:12px 16px}
-  .big-arrow{font-size:34px;line-height:1;font-weight:900;color:#ffffff;animation:bonk .8s ease-in-out infinite alternate;flex-shrink:0}
-  @keyframes bonk{
-    0%{transform:translateY(3px)}
-    100%{transform:translateY(-5px)}
-  }
-
-  .top-title{font-size:16px;font-weight:bold;color:#ffffff}
-  .top-sub{font-size:13px;color:#b8b8b8;margin-top:2px}
+  .status-msg{margin-top:8px;font-size:12px;min-height:16px;color:#b8b8b8}
+  .status-msg.ok{color:#ffffff}
+  .status-msg.err{color:#ff6b6b}
 
   .req-box{background:#151515;border:1px solid #ffffff;border-left:4px solid #ffffff;padding:10px 14px;margin-bottom:18px}
-  .req-title{font-size:14px;font-weight:bold;color:#ffffff;margin-bottom:3px}
-  .req-text{font-size:13px;color:#cccccc;margin-bottom:6px}
+  .req-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:3px}
+  .req-title{font-size:14px;font-weight:bold;color:#ffffff}
+  .patch-badge{font-size:11px;font-weight:bold;padding:2px 6px;border:1px solid #ffffff;text-transform:uppercase;letter-spacing:.4px}
+  .patch-badge.ok{background:#ffffff;color:#0e0e0e}
+  .patch-badge.warn{background:#0e0e0e;color:#ff6b6b;border-color:#ff6b6b}
+  .patch-badge.unknown{background:#1a1a1a;color:#cccccc;border-color:#777777}
+  .req-text{font-size:13px;color:#cccccc;margin-bottom:4px}
+  .req-diag{font-family:Consolas,monospace;font-size:12px;color:#9a9a9a;margin-bottom:6px}
   .req-link{display:inline-block;color:#ffffff;font-family:Consolas,monospace;font-size:12px;text-decoration:underline;word-break:break-all}
   .req-link:hover{background:#ffffff;color:#0e0e0e;text-decoration:none}
 
@@ -45,22 +54,25 @@
 </head>
 <body>
 
-<div class="top-bar">
-  <div class="marquee-wrap">
-    <div class="marquee-inner">ПОЛЕ ДЛЯ ВВОДА ССЫЛОК НАХОДИТСЯ ВЫШЕ В ДРУГОМ ИНТЕРФЕЙСЕ ПЛЕЕРА · ПОЛЕ ДЛЯ ВВОДА ССЫЛОК НАХОДИТСЯ ВЫШЕ В ДРУГОМ ИНТЕРФЕЙСЕ ПЛЕЕРА</div>
-  </div>
-  <div class="top-body">
-    <div class="big-arrow">&uarr;</div>
-    <div>
-      <div class="top-title">Вставляйте ссылку в строку выше</div>
-      <div class="top-sub">Эта страница работает как справка. Для воспроизведения используйте поле ввода в верхнем интерфейсе плеера.</div>
+<div class="request-bar">
+  <div class="request-label">Запрос медиа по ссылке</div>
+  <div class="request-row">
+    <div class="input-wrap">
+      <input id="urlinput" type="text" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false">
+      <button id="clear-btn" type="button" title="Очистить">&times;</button>
     </div>
+    <button id="submit-btn" type="button">Запросить</button>
   </div>
+  <div id="status-msg" class="status-msg"></div>
 </div>
 
 <div class="req-box">
-  <div class="req-title">Обязательное требование: GModPatchTool</div>
+  <div class="req-header">
+    <div class="req-title">Обязательное требование: GModPatchTool</div>
+    <span id="patch-badge" class="patch-badge unknown">Проверка...</span>
+  </div>
   <div class="req-text">Для корректной работы плеера, кодеков и современных сайтов обязательно должен быть установлен GModPatchTool с GitHub.</div>
+  <div id="patch-diag" class="req-diag"></div>
   <a class="req-link" href="https://github.com/solsticegamestudios/GModPatchTool/releases">https://github.com/solsticegamestudios/GModPatchTool/releases</a>
 </div>
 
@@ -144,6 +156,131 @@ root.onclick = function (e) {
     el = el.parentNode;
   }
 };
+
+var patchBadge = document.getElementById("patch-badge");
+var patchDiag = document.getElementById("patch-diag");
+
+function checkCodecSupport() {
+  try {
+    var vid = document.createElement("video");
+    var res = vid.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+    return res === "probably" || res === "maybe";
+  } catch (e) {
+    return false;
+  }
+}
+
+function setGModPatchStatus(installed, details) {
+  var codecOk = checkCodecSupport();
+  var ua = navigator.userAgent || "";
+  var legacyGmod = /GMod\/13/i.test(ua) && /Chrome\/86\./i.test(ua);
+
+  if (installed === true) {
+    patchBadge.textContent = "Патч отмечен";
+    patchBadge.className = "patch-badge ok";
+  } else if (installed === false) {
+    patchBadge.textContent = "Не установлен";
+    patchBadge.className = "patch-badge warn";
+  } else {
+    patchBadge.textContent = codecOk ? "Кодеки OK (косвенно)" : "Кодеки не найдены";
+    patchBadge.className = codecOk ? "patch-badge unknown" : "patch-badge warn";
+  }
+
+  var info = details ? details + " · " : "";
+  info += "H.264/MP4: " + (codecOk ? "да" : "нет");
+  if (legacyGmod) info += " · GMod/13 Chrome 86";
+  patchDiag.textContent = "Диагностика: " + info + " (факт установки браузер сам не определяет)";
+}
+
+setGModPatchStatus(null, "");
+window.setGModPatchStatus = setGModPatchStatus;
+
+var urlInput = document.getElementById("urlinput");
+var submitBtn = document.getElementById("submit-btn");
+var clearBtn = document.getElementById("clear-btn");
+var statusMsg = document.getElementById("status-msg");
+var statusTimer = null;
+
+function gmodAvailable(fn) {
+  return typeof gmod !== "undefined" && typeof gmod[fn] === "function";
+}
+
+function playUISound(isClick) {
+  if (gmodAvailable("clickSound")) {
+    gmod.clickSound(isClick);
+  }
+}
+
+function showStatus(text, isError) {
+  statusMsg.textContent = text;
+  statusMsg.className = "status-msg " + (isError ? "err" : "ok");
+  if (statusTimer) clearTimeout(statusTimer);
+  statusTimer = setTimeout(function () {
+    statusMsg.textContent = "";
+    statusMsg.className = "status-msg";
+  }, 2500);
+}
+
+function isValidURL(str) {
+  try {
+    new URL(str);
+    return true;
+  } catch (err) {
+    return /^https?:\/\//.test(str) || /^www\./.test(str) || (str.indexOf(".") !== -1 && str.length > 5);
+  }
+}
+
+function requestUrl() {
+  var url = urlInput.value.replace(/^\s+|\s+$/g, "");
+  if (!url) {
+    showStatus("Введите ссылку для воспроизведения.", true);
+    urlInput.focus();
+    return;
+  }
+  if (!isValidURL(url)) {
+    showStatus("Некорректный формат ссылки.", true);
+    urlInput.focus();
+    return;
+  }
+  if (!gmodAvailable("requestUrl")) {
+    showStatus("Интерфейс Media Player (gmod.requestUrl) недоступен.", true);
+    return;
+  }
+  submitBtn.disabled = true;
+  playUISound(true);
+  gmod.requestUrl(url);
+  showStatus("Запрос отправлен в Media Player.", false);
+  setTimeout(function () {
+    submitBtn.disabled = false;
+  }, 900);
+}
+
+submitBtn.onclick = requestUrl;
+
+urlInput.onkeydown = function (e) {
+  if (e.key === "Enter" || e.keyCode === 13) {
+    e.preventDefault();
+    requestUrl();
+  }
+};
+
+urlInput.oninput = function () {
+  clearBtn.className = urlInput.value ? "visible" : "";
+};
+
+clearBtn.onclick = function () {
+  urlInput.value = "";
+  clearBtn.className = "";
+  urlInput.focus();
+};
+
+document.onkeydown = function (e) {
+  if (document.activeElement !== urlInput && !e.ctrlKey && !e.metaKey && !e.altKey && e.key && e.key.length === 1) {
+    urlInput.focus();
+  }
+};
+
+window.requestUrl = requestUrl;
 </script>
 </body>
 </html>
